@@ -71,7 +71,8 @@ class TecomInputBinarySensor(BinarySensorEntity):
         attrs = {
             "input_state": state,
             "in_alarm": in_alarm,
-            "last_event": getattr(self._hub.state, "last_event", None),
+            "state_derived_from": self._hub.input_state_source(self._number),
+            "input_mapping_mode": getattr(self._hub, "input_mapping_mode", None),
         }
         if in_alarm:
             area = alarms.get(self._number)
@@ -91,17 +92,8 @@ class TecomInputBinarySensor(BinarySensorEntity):
                     "bit_0x20_sealed": bool(raw & 0x20),
                     "bit_0x40_set": bool(raw & 0x40),
                     "bit_0x80_set": bool(raw & 0x80),
-                    "state_derived_from": self._hub.input_state_source(self._number),
-                    "input_mapping_mode": getattr(self._hub, "input_mapping_mode", None),
-                    "last_event_code": getattr(self._hub.state, "last_event_code", None),
-                    "last_event_object": getattr(self._hub.state, "last_event_object", None),
                 }
             )
-        else:
-            attrs["state_derived_from"] = self._hub.input_state_source(self._number)
-            attrs["input_mapping_mode"] = getattr(self._hub, "input_mapping_mode", None)
-            attrs["last_event_code"] = getattr(self._hub.state, "last_event_code", None)
-            attrs["last_event_object"] = getattr(self._hub.state, "last_event_object", None)
         return attrs
 
 
@@ -154,10 +146,7 @@ class TecomDoorContactBinarySensor(BinarySensorEntity):
         state = getattr(self._hub.state, "doors", {}).get(self._door)
         w = getattr(self._hub.state, "door_words", {}).get(self._door)
 
-        attrs = {
-            "door_state": state,
-            "last_event": getattr(self._hub.state, "last_event", None),
-        }
+        attrs = {"door_state": state}
         if w is not None:
             attrs.update(
                 {

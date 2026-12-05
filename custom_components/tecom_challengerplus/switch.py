@@ -53,7 +53,6 @@ class TecomRelaySwitch(SwitchEntity):
         state = self._hub.state.relays.get(self._relay)
         return {
             "relay_state": state,
-            "last_event": getattr(self._hub.state, "last_event", None),
         }
 
     async def async_turn_on(self, **kwargs):

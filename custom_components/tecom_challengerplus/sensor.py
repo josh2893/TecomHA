@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
-from homeassistant.core import HomeAssistant
+from homeassistant.components.sensor import SensorEntity
 from homeassistant.config_entries import ConfigEntry
+from homeassistant.const import MAX_LENGTH_STATE_STATE
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
-from homeassistant.helpers.entity import Entity
 
 from .const import DOMAIN
 
@@ -13,7 +14,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
     hub = hass.data[DOMAIN][entry.entry_id]
     async_add_entities([TecomLastEventSensor(hub)], True)
 
-class TecomLastEventSensor(Entity):
+class TecomLastEventSensor(SensorEntity):
     _attr_has_entity_name = True
     _attr_name = "Last event"
     _attr_icon = "mdi:message-text"
@@ -32,12 +33,16 @@ class TecomLastEventSensor(Entity):
             self._unsub = None
 
     @property
-    def native_value(self):
-        return self._hub.state.last_event
+    def native_value(self) -> str | None:
+        last_event = self._hub.state.last_event
+        if last_event is None:
+            return None
+        return last_event[:MAX_LENGTH_STATE_STATE]
 
     @property
     def extra_state_attributes(self):
         return {
+            "last_event": self._hub.state.last_event,
             "last_event_code": getattr(self._hub.state, "last_event_code", None),
             "last_event_object": getattr(self._hub.state, "last_event_object", None),
             "last_event_raw": getattr(self._hub.state, "last_event_raw", None),

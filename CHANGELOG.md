@@ -8,6 +8,23 @@ way, the notes say so.
 
 ---
 
+## Version 3.4.5
+
+### Reduce unnecessary Recorder updates
+
+- Routine poll replies and acknowledgements now update the panel's **Last event**
+  sensor. Previously, TecomHA copied those messages onto individual locks,
+  inputs and relays. Two live snapshots showed 45 idle entities reporting
+  new attribute updates when the panel's polling message changed.
+- Home Assistant records real input, relay and door changes from their own
+  entities. Named access grants, denials and exit-button events appear in
+  Activity. **Dump Debug** includes the full panel diagnostics.
+
+Update any templates or automations that read `last_event`, `last_event_code`
+or `last_event_object` from individual entities to read those attributes from
+the **Last event** sensor. Existing Recorder history ages out according to
+your Home Assistant retention settings.
+
 ## Version 3.4.4
 
 ### CTPlus panel export compatibility

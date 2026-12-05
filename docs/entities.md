@@ -81,6 +81,12 @@ The entity's state is a timestamp for the most recent event. Read the attributes
 
 Optional [user name sync](configuration.md#user-name-sync) adds names to credential-based events. A panel-generated release may have no user, and an exit-button event does not necessarily identify a person. Last successful credentialed user information is retained so a denial or following system release does not erase who last gained access. Use `last_user` / `last_user_name` for that purpose; `user` / `user_name` describe the current event.
 
+## Panel diagnostics
+
+The **Last event** sensor shows the latest panel message, including routine poll replies and acknowledgements. Its `last_event` attribute contains the full message. The `last_event_code` and `last_event_object` attributes identify the most recent decoded event and its panel object.
+
+For packet-level detail, [capture a debug dump](troubleshooting.md#capture-a-debug-dump).
+
 ## Scope and limitations
 
 - Object names are imported from `export.panel`, rather than downloaded directly from the panel. User names have their own download feature.

@@ -102,7 +102,6 @@ class TecomDoorLock(LockEntity, RestoreEntity):
             "lock_state": getattr(self._hub.state, "door_lock", {}).get(self._door),
             "secure_state": getattr(self._hub.state, "door_secure", {}).get(self._door),
             "lock_derived_from": self._lock_state_source(),
-            "last_event": getattr(self._hub.state, "last_event", None),
         }
         if w is not None:
             attrs.update({
@@ -189,9 +188,7 @@ class TecomRasDoorLock(LockEntity):
     @property
     def extra_state_attributes(self):
         st = getattr(self._hub.state, "ras_status", {}).get(self._ras)
-        attrs = {"last_event": getattr(self._hub.state, "last_event", None)}
         if st is None:
-            return attrs
-        attrs.update({"raw_status": st, "raw_status_hex": f"0x{st:02X}"})
-        return attrs
+            return {}
+        return {"raw_status": st, "raw_status_hex": f"0x{st:02X}"}
 
